@@ -23,7 +23,7 @@ export interface NewsListModel {
   id: number;
   status: newsStatus;
   title: string;
-  author: string;
+  author: {id: number, name?: string, lastName?: string};
   description: string;
   imageUrl: string;
   date: Date;

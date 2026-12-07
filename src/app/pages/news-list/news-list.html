@@ -3,7 +3,8 @@
     <tn-card [news]="item"
      [contentType]="item.typeOfContent"
      [likesPerHour]= calculateLikesPerHour(item)
+     (bookmarkEvent)="saveForLater($event)"
+     [savedNewsIds]="savedNewsIds"
     />
   }
 </div>
-

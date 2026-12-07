@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, Input } from '@angular/core';
 import { NewsListModel, typeOfContent } from '../../shared/models/news-list-model/news-list-model';
 import {MockData} from '../../shared/mock-data';
 import {Card} from '../../shared/card/card';
@@ -28,5 +28,17 @@ export class NewsList {
     const likesPerHour: number = newsList.amountOfLikes / Math.max(hoursPassed, 1);
 
     return likesPerHour;
+  }
+
+  savedNewsIds: number[] = [];
+
+  saveForLater(chosenId : number): void {
+    if (this.savedNewsIds.includes(chosenId)){
+      this.savedNewsIds = this.savedNewsIds.filter(id => id !== chosenId);
+      console.log('ID was deleted successfully.');
+    } else {
+      this.savedNewsIds.push(chosenId);
+      console.log('Saved ID for later: ' + chosenId);
+    }
   }
 }

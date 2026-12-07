@@ -6,7 +6,7 @@ export const MockData: NewsListModel[] = [
     status: newsStatus.Published,
     title:
       'Eight of the World’s Biggest Tech Companies Just Issued a Cryptic Warning About Encryption',
-    author: 'Shawn Cehn',
+    author: {id: 1,  name: undefined, lastName: undefined},
     imageUrl: 'https://gizmodo.com/app/uploads/2026/12/dario-sam-post-quantum-1600x1067.jpg',
     description:
       'The push to adopt quantum-resistant cryptography is taking on new urgency, but the government has yet to explain exactly what AI companies have discovered.',
@@ -21,7 +21,7 @@ export const MockData: NewsListModel[] = [
     id: 2,
     status: newsStatus.Published,
     title: 'OpenAI and Grok Build (Formerly Cursor) Can Be Friends Again',
-    author: 'Mike Pearl',
+    author: {id: 2, name: 'Mike', lastName: 'Pearl'},
     imageUrl: 'https://gizmodo.com/app/uploads/2026/12/altman-musk-vanity-fair-1600x1063.jpg',
     description: "The companies' CEOs don't get along, but their AI products can.",
     date: new Date('2026-11-30T10:00:00'),
@@ -35,7 +35,7 @@ export const MockData: NewsListModel[] = [
     id: 3,
     status: newsStatus.Published,
     title: 'After 4 Years, Fujifilm’s X-T6 Is Official—and It’s Glorious',
-    author: 'Raymond Wong',
+    author: {id: 3, name:'Raymond', lastName: 'Wong'},
     imageUrl: 'https://gizmodo.com/app/uploads/2026/12/Fujifilm-X-T6-hands-on-19-1600x1067.jpg',
     description:
       'The highly anticipated mirrorless camera has tons of improvements that might justify the higher price tag.',
@@ -50,7 +50,7 @@ export const MockData: NewsListModel[] = [
     id: 4,
     status: newsStatus.Published,
     title: 'GTA VI’ Crashing on PS5 Means the PC Version Can’t Come Soon Enough',
-    author: 'Kyle Barr',
+    author: {id: 4, name:'Kyle', lastName: 'Barr'},
     imageUrl: 'https://gizmodo.com/app/uploads/2026/11/gta-6-on-xbox-14-1600x1067.jpg',
     description:
       'Rockstar now needs to beat the vibecoding decompilers to get its blockbuster game on PC.',
@@ -65,7 +65,7 @@ export const MockData: NewsListModel[] = [
     id: 5,
     status: newsStatus.Scheduled,
     title: 'Huawei’s New Skinny Smartwatch Forecasts the Apple Watch’s Future',
-    author: 'Ian Carlos Campbell',
+    author: {id: 5, name:'Ian Carlos', lastName: 'Campbell'},
     imageUrl: 'https://gizmodo.com/app/uploads/2026/12/dario-sam-post-quantum-1600x1067.jpg',
     description:
       'The Huawei Watch Air is 6.9mm thick, works with iOS and Android, and is currently only sold in China.',
@@ -80,7 +80,7 @@ export const MockData: NewsListModel[] = [
     id: 6,
     status: newsStatus.Draft,
     title: 'Microsoft Outage Knocks Out Email for Businesses, Police, and Hospitals',
-    author: 'Bruce Gil',
+    author: {id: 4, name:'Bruce', lastName: 'Gil'},
     imageUrl:
       'https://gizmodo.com/app/uploads/2024/05/6cb21a1348288dc7390593a9f8ffbd89-1400x932.jpg',
     description:
@@ -96,7 +96,7 @@ export const MockData: NewsListModel[] = [
     id: 7,
     status: newsStatus.Draft,
     title: 'Spotify Wrapped 2026 Rolls Out With Some Weird New Tricks',
-    author: 'Tom Hawking',
+    author: {id: 7, name:'Tom', lastName: 'Hawking'},
     imageUrl: 'https://gizmodo.com/app/uploads/2026/12/spotify-wrapped-alt-1600x1067.png',
     description: 'Coming soon to a social media timeline near you.',
     date: new Date('2026-12-02T10:00:00'),
@@ -110,7 +110,7 @@ export const MockData: NewsListModel[] = [
     id: 8,
     status: newsStatus.Scheduled,
     title: 'Justin Bieber Is Selling Wired Earbuds Now and They Look… Kind of Sick?',
-    author: 'Tom Holland',
+    author: {id: 8, name:'Tom', lastName: 'Holland'},
     imageUrl: 'https://gizmodo.com/app/uploads/2026/12/skylrk-wired-earbuds-1-1600x1067.jpg',
     description:
       'Skylrk products will be available at Target next week and include a Bluetooth speaker and a power bank.',
