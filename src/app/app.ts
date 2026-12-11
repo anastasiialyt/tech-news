@@ -13,4 +13,9 @@ import { NewsList } from './pages/news-list/news-list';
 })
 export class App {
   title = 'tech-news';
+  search ='';
+
+  handleSearch(event : string){
+    this.search = event;
+  }
 }

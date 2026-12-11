@@ -1,9 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, EventEmitter } from '@angular/core';
 import {TopMenu} from './top-menu/top-menu';
 import {AuthMenu} from './auth-menu/auth-menu';
 import {AppInfo} from '../../shared/models/appInfo';
 import { ReactiveFormsModule } from '@angular/forms';
 import { FormsModule } from '@angular/forms';
+import {Output} from '@angular/core';
 
 
 @Component({
@@ -23,5 +24,11 @@ export class Header {
 
   searchIsPressed (){
     this.submittedQuery = this.searchQuery;
+  }
+
+  @Output() searchSubmitted = new EventEmitter<string>();
+
+  sendSubmittedSearch(){
+    this.searchSubmitted.emit(this.submittedQuery);
   }
 }

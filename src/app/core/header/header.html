@@ -33,7 +33,7 @@
         } @else {
           <button class="btn tn-btn"
                   type="button"
-                  (click)="searchIsPressed()"
+                  (click)="searchIsPressed() ; sendSubmittedSearch()"
           >Search
           </button>
         }

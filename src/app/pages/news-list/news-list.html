@@ -1,5 +1,17 @@
+<form class="tn-category">
+  <label for="category"> Category </label>
+  <select id="category"
+          name="category"
+          [(ngModel)]="selectedCategory"
+          (ngModelChange)="filteredItems()">
+  <option value="All"> All </option>
+  @for (category of categories; track category){
+    <option [value]="category"> {{category}} </option>
+  }
+  </select>
+</form>
 <div class="tn-news-grid">
-  @for (item of newsList; track item.id){
+  @for (item of filteredNews; track item.id){
     <tn-card [news]="item"
      [contentType]="item.typeOfContent"
      [likesPerHour]= calculateLikesPerHour(item)

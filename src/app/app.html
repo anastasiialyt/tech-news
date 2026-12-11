@@ -1,6 +1,6 @@
-<tn-header></tn-header>
+<tn-header (searchSubmitted)="handleSearch($event)">  </tn-header>
 <main class="flex-grow-1">  <!-- Займає усе місце між хедером та футером -->
   <router-outlet></router-outlet>
-  <tn-news-list></tn-news-list>
+  <tn-news-list [receivedSearch]="search"></tn-news-list>
 </main>
 <tn-footer></tn-footer>
