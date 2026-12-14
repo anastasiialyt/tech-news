@@ -1,6 +1,8 @@
 <form class="tn-category">
   <label for="category"> Category </label>
-  <select id="category"
+  <select
+          #filterCategories
+          id="category"
           name="category"
           [(ngModel)]="selectedCategory"
           (ngModelChange)="filteredItems()">
@@ -9,6 +11,11 @@
     <option [value]="category"> {{category}} </option>
   }
   </select>
+  <button class="btn tn-btn"
+          type="button"
+          (click)="resetFilters()">
+    Clear filters
+  </button>
 </form>
 <div class="tn-news-grid">
   @for (item of filteredNews; track item.id){

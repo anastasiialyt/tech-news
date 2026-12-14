@@ -9,7 +9,8 @@
 .tn-category{
   display: flex;
   flex-direction: row;
-  gap: 10px;
+  gap: 15px;
   margin: 10px 0 0 10px;
   color: var(--text);
+  align-items: center;
 }

@@ -1,4 +1,4 @@
-import { Component, Input, SimpleChanges } from '@angular/core';
+import { Component, EventEmitter, Input, SimpleChanges, Output } from '@angular/core';
 import { NewsListModel, typeOfContent } from '../../shared/models/news-list-model/news-list-model';
 import {MockData} from '../../shared/mock-data';
 import {Card} from '../../shared/card/card';
@@ -58,5 +58,17 @@ export class NewsList {
     this.filteredNews = this.allNews.filter((news) =>
       news.title.toLocaleLowerCase().includes(this.receivedSearch.toLowerCase())
       && (this.selectedCategory === 'All' || this.selectedCategory === news.typeOfContent));
+  }
+
+  @Output() resetSearch = new EventEmitter<void>();
+
+  sendResetSearch (): void {
+    this.resetSearch.emit();
+  }
+  resetFilters(): void {
+    this.receivedSearch = '';
+    this.selectedCategory = 'All';
+    this.filteredNews = this.allNews;
+    this.sendResetSearch();
   }
 }

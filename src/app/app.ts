@@ -12,10 +12,16 @@ import { NewsList } from './pages/news-list/news-list';
   styleUrl: './app.css',
 })
 export class App {
-  title = 'tech-news';
-  search ='';
+  title: string = 'tech-news';
+  search: string ='';
+  resetCounter: number = 0;
 
   handleSearch(event : string){
     this.search = event;
+  }
+
+  sendSearchReset (): void {
+    this.search = '';
+    this.resetCounter++;
   }
 }
