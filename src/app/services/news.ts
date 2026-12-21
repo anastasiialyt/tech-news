@@ -22,4 +22,16 @@ export class News {
       this.items.splice(idForDelete, 1);
     }
   }
+
+  savedNewsIds: number[] = [];
+
+  saveById(chosenId: number): number[] {
+    if (this.savedNewsIds.includes(chosenId)) {
+      this.savedNewsIds = this.savedNewsIds.filter((id) => chosenId !== id);
+    }
+    else {
+      this.savedNewsIds.push(chosenId);
+    }
+    return this.savedNewsIds;
+  }
 }

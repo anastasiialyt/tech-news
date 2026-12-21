@@ -32,13 +32,7 @@ export class NewsList {
   savedNewsIds: number[] = [];
 
   saveForLater(chosenId: number): void {
-    if (this.savedNewsIds.includes(chosenId)) {
-      this.savedNewsIds = this.savedNewsIds.filter((id) => id !== chosenId);
-      console.log('ID was deleted successfully.');
-    } else {
-      this.savedNewsIds.push(chosenId);
-      console.log('Saved ID for later: ' + chosenId);
-    }
+    this.savedNewsIds = this.newsService.saveById(chosenId);
   }
 
   @Input() receivedSearch: string = '';
