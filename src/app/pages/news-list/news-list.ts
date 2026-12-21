@@ -1,9 +1,9 @@
 import { Component, EventEmitter, Input, SimpleChanges, Output } from '@angular/core';
 import { NewsListModel, typeOfContent } from '../../shared/models/news-list-model/news-list-model';
-import {MockData} from '../../shared/mock-data';
 import {Card} from '../../shared/card/card';
 import {newsStatus} from '../../shared/models/news-list-model/news-list-model';
 import {FormsModule} from '@angular/forms';
+import {News } from '../../services/news';
 
 @Component({
   imports: [Card, FormsModule],
@@ -12,7 +12,10 @@ import {FormsModule} from '@angular/forms';
   templateUrl: './news-list.html',
 })
 export class NewsList {
+  constructor(private newsService: News) {}
+
   ngOnInit(): void {
+    this.allNews = this.newsService.getAllNews();
     this.allNewsFill();
   }
 
@@ -23,7 +26,6 @@ export class NewsList {
   calculateLikesPerHour(newsList: NewsListModel) {
     const hoursPassed: number = (new Date().getTime() - newsList.date.getTime()) / (1000 * 60 * 60);
     const likesPerHour: number = newsList.amountOfLikes / Math.max(hoursPassed, 1);
-
     return likesPerHour;
   }
 
@@ -43,15 +45,19 @@ export class NewsList {
 
   ngOnChanges(changes: SimpleChanges) {
     console.log(this.receivedSearch);
-    this.filteredItems();
+    if (this.isNewsLoaded) {
+      this.filteredItems();
+    }
   }
 
   allNews: NewsListModel[] = [];
   filteredNews: NewsListModel[] = [];
+  isNewsLoaded: boolean = false;
 
   allNewsFill(): void {
-    this.allNews = MockData.filter((item: NewsListModel) => item.status === newsStatus.Published);
+    this.allNews = this.allNews.filter((item: NewsListModel) => item.status === newsStatus.Published);
     this.filteredNews = this.allNews;
+    this.isNewsLoaded = true;
   }
 
   filteredItems(): void {
