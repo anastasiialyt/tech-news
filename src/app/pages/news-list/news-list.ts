@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, SimpleChanges, Output } from '@angular/core';
+import { ChangeDetectorRef, Component, EventEmitter, Input, SimpleChanges, Output } from '@angular/core';
 import { NewsListModel, typeOfContent } from '../../shared/models/news-list-model/news-list-model';
 import {Card} from '../../shared/card/card';
 import {FormsModule} from '@angular/forms';
@@ -11,11 +11,15 @@ import {News } from '../../services/news';
   templateUrl: './news-list.html',
 })
 export class NewsList {
-  constructor(private newsService: News) {}
+  constructor(
+    private newsService: News,
+    private cd: ChangeDetectorRef,
+  ) {}
 
   ngOnInit(): void {
-    this.allNews = this.newsService.getAllPublishedNews();
-    this.allNewsFill();
+    this.newsService.getAllPublishedNews()
+      .subscribe(recievedNews =>
+      {this.allNews = recievedNews; this.allNewsFill(); this.filteredItems(); this.cd.markForCheck();});
   }
 
   protected readonly typeOfContent = typeOfContent;
@@ -52,7 +56,12 @@ export class NewsList {
   }
 
   filteredItems(): void {
-    this.filteredNews = this.newsService.filteredItems(this.receivedSearch, this.selectedCategory);
+    this.newsService
+      .filteredItems(this.receivedSearch, this.selectedCategory, this.allNews)
+      .subscribe((recievedFilteredNews) => {
+        this.filteredNews = recievedFilteredNews;
+        this.cd.markForCheck();
+      });
   }
 
   @Output() resetSearch = new EventEmitter<void>();

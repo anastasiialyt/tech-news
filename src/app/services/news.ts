@@ -1,19 +1,19 @@
-import { Service } from '@angular/core';
+import { Injectable } from '@angular/core';
 import {MockData} from '../shared/mock-data';
 import {NewsListModel} from '../shared/models/news-list-model/news-list-model';
 import {newsStatus} from '../shared/models/news-list-model/news-list-model';
+import { Observable, of, delay, map} from 'rxjs';
 
-@Service()
+@Injectable({ providedIn: 'root' })
 export class News {
   private items: NewsListModel[] = MockData;
 
-  getAllNews(): NewsListModel[] {
-    const copyItems = [...this.items];
-    return copyItems;
+  getAllNews(): Observable<NewsListModel[]> {
+    return of([...this.items]);
   }
 
-  getAllPublishedNews(): NewsListModel[] {
-    return this.items.filter(item => item.status === newsStatus.Published);
+  getAllPublishedNews(): Observable<NewsListModel[]> {
+    return of(this.items.filter((item) => item.status === newsStatus.Published)).pipe(delay(1000));
   }
 
   getById(id: number): NewsListModel | undefined {
@@ -39,12 +39,11 @@ export class News {
     return this.savedNewsIds;
   }
 
-  filteredItems(receivedSearch: string, selectedCategory : string): NewsListModel[] {
-    let filteredNews = this.getAllPublishedNews().filter(
+  filteredItems(receivedSearch: string, selectedCategory: string, newsList: NewsListModel[]): Observable<NewsListModel[]> {
+    return of(newsList.filter(
       (news) =>
         news.title.toLowerCase().includes(receivedSearch.toLowerCase()) &&
-        (selectedCategory === 'All' || selectedCategory === news.typeOfContent),
-    );
-    return filteredNews;
+        (selectedCategory === 'All' || selectedCategory === news.typeOfContent))
+  );
   }
 }
